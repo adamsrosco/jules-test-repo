@@ -253,7 +253,7 @@ function BasementRoom({ position }) {
 
 // --- Stairs connecting the floors ---
 function Stairs({ startPosition, drop }) {
-  const stepCount = 12;
+  const stepCount = 15;
   const stepHeight = drop / stepCount;
   const stepDepth = 0.8;
   const steps = [];
@@ -263,12 +263,12 @@ function Stairs({ startPosition, drop }) {
       <Block
         key={i}
         position={[
-          startPosition[0] - 5,
-          startPosition[1] - (i * stepHeight) - 0.5,
-          startPosition[2] + (i * stepDepth) + 1
+          startPosition[0] + 4, // Moved stairs to the right side of the room
+          startPosition[1] - (i * stepHeight) - stepHeight/2,
+          startPosition[2] + 4 + (i * stepDepth) // Extending out from the front
         ]}
-        args={[2, stepHeight, stepDepth]}
-        color="#78909c"
+        args={[3, stepHeight, stepDepth]}
+        color="#546e7a"
       />
     );
   }
@@ -277,7 +277,7 @@ function Stairs({ startPosition, drop }) {
 }
 
 export default function Rooms() {
-  const floorHeight = 15; // Increased spacing for larger diorama look
+  const floorHeight = 25; // Even larger spacing to fit avatar walking path
 
   return (
     <group>
