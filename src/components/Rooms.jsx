@@ -23,6 +23,29 @@ const DioramaBase = ({ floorColor, wallColorLeft, wallColorBack }) => (
   </group>
 );
 
+// Helper for Architecture Table
+const ArchitectureTable = ({ position, color, screenColor }) => (
+  <group position={position}>
+    {/* Desk */}
+    <Block position={[0, 0, 0]} args={[3.5, 1.5, 2]} color={color} />
+    {/* Machine */}
+    <Block position={[1.2, 1, 0]} args={[0.5, 0.8, 0.8]} color="#111" />
+    {/* Center Monitor */}
+    <Block position={[0, 1, -0.4]} args={[0.8, 0.5, 0.1]} color="#222" />
+    <mesh position={[0, 1, -0.34]}><boxGeometry args={[0.7, 0.4, 0.05]}/><meshBasicMaterial color={screenColor}/></mesh>
+    {/* Left Monitor */}
+    <group position={[-0.9, 1, -0.2]} rotation={[0, 0.5, 0]}>
+      <Block position={[0, 0, 0]} args={[0.8, 0.5, 0.1]} color="#222" />
+      <mesh position={[0, 0, 0.06]}><boxGeometry args={[0.7, 0.4, 0.05]}/><meshBasicMaterial color={screenColor}/></mesh>
+    </group>
+    {/* Right Monitor */}
+    <group position={[0.9, 1, -0.2]} rotation={[0, -0.5, 0]}>
+      <Block position={[0, 0, 0]} args={[0.8, 0.5, 0.1]} color="#222" />
+      <mesh position={[0, 0, 0.06]}><boxGeometry args={[0.7, 0.4, 0.05]}/><meshBasicMaterial color={screenColor}/></mesh>
+    </group>
+  </group>
+);
+
 // --- Room 1: Software Architecture ---
 function ArchitectureRoom({ position }) {
   const { devices, toggleDevice } = useStore();
@@ -31,6 +54,10 @@ function ArchitectureRoom({ position }) {
     <group position={position}>
       <DioramaBase floorColor="#cfd8dc" wallColorLeft="#b0bec5" wallColorBack="#90a4ae" />
       <SpotLight position={[0, 6, 0]} angle={0.6} penumbra={0.5} intensity={0.8} castShadow />
+
+      {/* Colorful Rugs */}
+      <Block position={[3.5, 0.01, -1.5]} args={[4.5, 0.02, 3]} color="#ff9800" />
+      <Block position={[3.5, 0.01, 2]} args={[4.5, 0.02, 3]} color="#00bcd4" />
 
       {/* Server Rack 1 */}
       <group position={[-1.5, 2, -4]}>
@@ -56,18 +83,27 @@ function ArchitectureRoom({ position }) {
         </mesh>
       </group>
 
-      {/* Desk and Monitor for monitoring */}
-      <Block position={[3.5, 0.8, -3]} args={[3, 1.5, 2]} color="#455a64" />
-      <Block position={[3.5, 1.8, -3.5]} args={[1.5, 1, 0.2]} color="#111" />
-      <mesh position={[3.5, 1.8, -3.39]}>
-        <boxGeometry args={[1.4, 0.9, 0.05]} />
-        <meshBasicMaterial color="#00e676" />
-      </mesh>
+      {/* Network Rack */}
+      <group position={[3.5, 2, -4.5]}>
+        <Block position={[0, 0, 0]} args={[1.5, 4, 1.5]} color="#1a237e" />
+        {/* Flashing lights on network rack */}
+        <mesh position={[0, 1.5, 0.76]}><boxGeometry args={[1, 0.2, 0.1]}/><meshBasicMaterial color="#ffeb3b"/></mesh>
+        <mesh position={[0, 1.0, 0.76]}><boxGeometry args={[1, 0.2, 0.1]}/><meshBasicMaterial color="#00bcd4"/></mesh>
+        <mesh position={[0, 0.5, 0.76]}><boxGeometry args={[1, 0.2, 0.1]}/><meshBasicMaterial color="#4caf50"/></mesh>
+        <mesh position={[0, 0.0, 0.76]}><boxGeometry args={[1, 0.2, 0.1]}/><meshBasicMaterial color="#ff9800"/></mesh>
+        <mesh position={[0, -0.5, 0.76]}><boxGeometry args={[1, 0.2, 0.1]}/><meshBasicMaterial color="#e91e63"/></mesh>
+      </group>
 
-      {/* Container Boxes */}
-      <Block position={[4, 0.5, 3]} args={[1.5, 1, 1.5]} color="#03a9f4" />
-      <Block position={[4, 1.6, 3]} args={[1.5, 1, 1.5]} color="#2196f3" />
-      <Block position={[2, 0.5, 4]} args={[1.5, 1, 1.5]} color="#0288d1" />
+      {/* Table 1 */}
+      <ArchitectureTable position={[3.5, 0.8, -1.5]} color="#455a64" screenColor="#00e676" />
+
+      {/* Table 2 */}
+      <ArchitectureTable position={[3.5, 0.8, 2]} color="#546e7a" screenColor="#2196f3" />
+
+      {/* Leftover Container Boxes for some extra color, moved to top right to not block path */}
+      <Block position={[-4, 0.5, -4]} args={[1.5, 1, 1.5]} color="#03a9f4" />
+      <Block position={[-4, 1.6, -4]} args={[1.5, 1, 1.5]} color="#2196f3" />
+      <Block position={[-4, 0.5, -2]} args={[1.5, 1, 1.5]} color="#0288d1" />
     </group>
   );
 }
@@ -91,14 +127,14 @@ function CyberRoom({ position }) {
       </mesh>
 
       {/* L-Shaped Desk */}
-      <Block position={[0, 1, -4]} args={[5, 0.2, 2]} color="#333" />
-      <Block position={[-2, 1, -1]} args={[2, 0.2, 4]} color="#333" />
+      <Block position={[2, 1, -4]} args={[5, 0.2, 2]} color="#333" />
+      <Block position={[0, 1, -1]} args={[2, 0.2, 4]} color="#333" />
 
       {/* Chair */}
-      <Block position={[0, 0.6, -1.5]} args={[1, 1, 1]} color="#d32f2f" />
+      <Block position={[2, 0.6, -1.5]} args={[1, 1, 1]} color="#d32f2f" />
 
       {/* Main Monitor */}
-      <group position={[0.5, 1.8, -4.5]}>
+      <group position={[2.5, 1.8, -4.5]}>
         <Block position={[0, 0, 0]} args={[2, 1.2, 0.2]} color="#222" />
         <mesh
           position={[0, 0, 0.11]}
@@ -110,7 +146,7 @@ function CyberRoom({ position }) {
       </group>
 
       {/* Side Monitor */}
-      <group position={[-2, 1.8, -3]} rotation={[0, 0.8, 0]}>
+      <group position={[0, 1.8, -3]} rotation={[0, 0.8, 0]}>
         <Block position={[0, 0, 0]} args={[1.5, 1, 0.2]} color="#222" />
         <mesh position={[0, 0, 0.11]}>
           <boxGeometry args={[1.3, 0.8, 0.05]} />
@@ -119,7 +155,7 @@ function CyberRoom({ position }) {
       </group>
 
       {/* Hacker Laptop */}
-      <group position={[-2, 1.2, -0.5]} rotation={[0, 1.5, 0]}>
+      <group position={[0, 1.2, -0.5]} rotation={[0, 1.5, 0]}>
         <Block position={[0, 0, 0]} args={[1, 0.05, 0.8]} color="#111" />
         <mesh
           position={[0, 0.4, -0.4]}
