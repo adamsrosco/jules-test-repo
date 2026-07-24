@@ -33,7 +33,7 @@ function ArchitectureRoom({ position }) {
       <SpotLight position={[0, 6, 0]} angle={0.6} penumbra={0.5} intensity={0.8} castShadow />
 
       {/* Server Rack 1 */}
-      <group position={[-4, 2, -4]}>
+      <group position={[-1.5, 2, -4]}>
         <Block position={[0, 0, 0]} args={[2, 4, 2]} color="#263238" />
         <mesh
           position={[0, 1, 1.01]}
@@ -45,7 +45,7 @@ function ArchitectureRoom({ position }) {
       </group>
 
       {/* Server Rack 2 */}
-      <group position={[-1.5, 2, -4]}>
+      <group position={[1, 2, -4]}>
         <Block position={[0, 0, 0]} args={[2, 4, 2]} color="#263238" />
         <mesh
           position={[0, -1, 1.01]}
@@ -91,14 +91,14 @@ function CyberRoom({ position }) {
       </mesh>
 
       {/* L-Shaped Desk */}
-      <Block position={[-2, 1, -4]} args={[5, 0.2, 2]} color="#333" />
-      <Block position={[-4, 1, -1]} args={[2, 0.2, 4]} color="#333" />
+      <Block position={[0, 1, -4]} args={[5, 0.2, 2]} color="#333" />
+      <Block position={[-2, 1, -1]} args={[2, 0.2, 4]} color="#333" />
 
       {/* Chair */}
-      <Block position={[-2, 0.6, -1.5]} args={[1, 1, 1]} color="#d32f2f" />
+      <Block position={[0, 0.6, -1.5]} args={[1, 1, 1]} color="#d32f2f" />
 
       {/* Main Monitor */}
-      <group position={[-1.5, 1.8, -4.5]}>
+      <group position={[0.5, 1.8, -4.5]}>
         <Block position={[0, 0, 0]} args={[2, 1.2, 0.2]} color="#222" />
         <mesh
           position={[0, 0, 0.11]}
@@ -110,7 +110,7 @@ function CyberRoom({ position }) {
       </group>
 
       {/* Side Monitor */}
-      <group position={[-4, 1.8, -3]} rotation={[0, 0.8, 0]}>
+      <group position={[-2, 1.8, -3]} rotation={[0, 0.8, 0]}>
         <Block position={[0, 0, 0]} args={[1.5, 1, 0.2]} color="#222" />
         <mesh position={[0, 0, 0.11]}>
           <boxGeometry args={[1.3, 0.8, 0.05]} />
@@ -119,7 +119,7 @@ function CyberRoom({ position }) {
       </group>
 
       {/* Hacker Laptop */}
-      <group position={[-4, 1.2, -0.5]} rotation={[0, 1.5, 0]}>
+      <group position={[-2, 1.2, -0.5]} rotation={[0, 1.5, 0]}>
         <Block position={[0, 0, 0]} args={[1, 0.05, 0.8]} color="#111" />
         <mesh
           position={[0, 0.4, -0.4]}
@@ -186,9 +186,9 @@ function IosRoom({ position }) {
       </group>
 
       {/* Bookshelf / Decor */}
-      <Block position={[-5, 3, -3]} args={[1.5, 6, 2]} color="#ffffff" />
-      <Block position={[-5, 1.5, -3]} args={[1.4, 0.2, 1.9]} color="#90a4ae" />
-      <Block position={[-5, 4, -3]} args={[1.4, 0.2, 1.9]} color="#90a4ae" />
+      <Block position={[5, 3, -3]} args={[1.5, 6, 2]} color="#ffffff" />
+      <Block position={[5, 1.5, -3]} args={[1.4, 0.2, 1.9]} color="#90a4ae" />
+      <Block position={[5, 4, -3]} args={[1.4, 0.2, 1.9]} color="#90a4ae" />
     </group>
   );
 }
@@ -253,9 +253,11 @@ function BasementRoom({ position }) {
 
 // --- Stairs connecting the floors ---
 function Stairs({ startPosition, drop }) {
-  const stepCount = 15;
+  const stepCount = 25;
   const stepHeight = drop / stepCount;
-  const stepDepth = 0.8;
+  // Floor size is 12x12. (-6 to 6). So we want to traverse from z = -5 to z = 5.
+  // Distance is 10. Depth is 10 / 25 = 0.4
+  const stepDepth = 0.4;
   const steps = [];
 
   for (let i = 0; i < stepCount; i++) {
@@ -263,11 +265,11 @@ function Stairs({ startPosition, drop }) {
       <Block
         key={i}
         position={[
-          startPosition[0] + 4, // Moved stairs to the right side of the room
+          startPosition[0] - 5, // Top left corner X
           startPosition[1] - (i * stepHeight) - stepHeight/2,
-          startPosition[2] + 4 + (i * stepDepth) // Extending out from the front
+          startPosition[2] - 5 + (i * stepDepth) // Top left corner Z going to Bottom left corner
         ]}
-        args={[3, stepHeight, stepDepth]}
+        args={[1.5, stepHeight, stepDepth]}
         color="#546e7a"
       />
     );
